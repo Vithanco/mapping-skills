@@ -1,27 +1,132 @@
 #!/usr/bin/env bash
-# Register all skills in this directory by creating symlinks in ~/.claude/skills and ~/.cursor/skills
+# Interactively register/unregister skills via symlinks in ~/.claude/skills and ~/.cursor/skills
 
 set -euo pipefail
 
 SKILLS_DIR="$(cd "$(dirname "$0")" && pwd)"
-TARGETS=(
-  "$HOME/.claude/skills"
-  "$HOME/.cursor/skills"
+
+TARGET_NAMES=(claude cursor)
+TARGET_PATHS=("$HOME/.claude/skills" "$HOME/.cursor/skills")
+
+# ── dependency check ─────────────────────────────────────────────────────────
+if ! command -v gum &>/dev/null; then
+  echo "gum is not installed. Run: brew install gum"
+  exit 1
+fi
+
+# ── collect available skills ──────────────────────────────────────────────────
+SKILLS=()
+for d in "$SKILLS_DIR"/*/; do
+  [[ -d "$d" ]] && SKILLS+=("$(basename "$d")")
+done
+
+if [[ ${#SKILLS[@]} -eq 0 ]]; then
+  echo "No skill directories found in $SKILLS_DIR"
+  exit 0
+fi
+
+# ── step 1: choose targets ────────────────────────────────────────────────────
+gum style --bold "Which tools do you want to register skills for?"
+
+CHOSEN_TARGETS=()
+while IFS= read -r line; do
+  [[ -n "$line" ]] && CHOSEN_TARGETS+=("$line")
+done < <(
+  gum choose --no-limit --selected="claude,cursor" \
+             --header "Space to toggle, Enter to confirm" \
+             "${TARGET_NAMES[@]}"
 )
 
-for target_dir in "${TARGETS[@]}"; do
+if [[ ${#CHOSEN_TARGETS[@]} -eq 0 ]]; then
+  echo "No targets selected. Nothing to do."
+  exit 0
+fi
+
+# ── step 2: per-target skill selection ───────────────────────────────────────
+ACTIONS=()  # entries: "target_dir:skill:action"
+
+for target in "${CHOSEN_TARGETS[@]}"; do
+  target_dir=""
+  for i in "${!TARGET_NAMES[@]}"; do
+    [[ "${TARGET_NAMES[$i]}" == "$target" ]] && target_dir="${TARGET_PATHS[$i]}" && break
+  done
   mkdir -p "$target_dir"
-  for skill_path in "$SKILLS_DIR"/*/; do
-    [[ -d "$skill_path" ]] || continue
-    skill_name="$(basename "$skill_path")"
-    link="$target_dir/$skill_name"
-    if [[ -L "$link" ]]; then
-      echo "  skip  $target_dir/$skill_name (already linked)"
-    elif [[ -e "$link" ]]; then
-      echo "  WARN  $target_dir/$skill_name exists but is not a symlink, skipping"
+
+  already=""
+  for skill in "${SKILLS[@]}"; do
+    [[ -L "$target_dir/$skill" ]] && already="${already:+$already,}$skill"
+  done
+
+  gum style --bold --margin "1 0 0 0" "~/.${target}/skills — select skills to register:"
+
+  gum_flags=(--header "Space to toggle, Enter to confirm")
+  [[ -n "$already" ]] && gum_flags+=("--selected=$already")
+
+  CHOSEN_SKILLS=()
+  while IFS= read -r line; do
+    [[ -n "$line" ]] && CHOSEN_SKILLS+=("$line")
+  done < <(
+    gum choose --no-limit "${gum_flags[@]}" "${SKILLS[@]}"
+  )
+
+  for skill in "${SKILLS[@]}"; do
+    link="$target_dir/$skill"
+    is_linked=false;  [[ -L "$link" ]] && is_linked=true
+    is_chosen=false
+    for s in "${CHOSEN_SKILLS[@]}"; do
+      [[ "$s" == "$skill" ]] && is_chosen=true && break
+    done
+
+    if $is_chosen && ! $is_linked; then
+      ACTIONS+=("$target_dir:$skill:link")
+    elif ! $is_chosen && $is_linked; then
+      ACTIONS+=("$target_dir:$skill:unlink")
     else
-      ln -s "$skill_path" "$link"
-      echo "  link  $target_dir/$skill_name -> $skill_path"
+      ACTIONS+=("$target_dir:$skill:skip")
     fi
   done
 done
+
+# ── step 3: apply & report ────────────────────────────────────────────────────
+echo ""
+any_change=false
+
+for entry in "${ACTIONS[@]}"; do
+  target_dir="${entry%%:*}"
+  rest="${entry#*:}"
+  skill="${rest%%:*}"
+  action="${rest##*:}"
+  link="$target_dir/$skill"
+  skill_path="$SKILLS_DIR/$skill"
+
+  case "$action" in
+    link)
+      if [[ -e "$link" && ! -L "$link" ]]; then
+        gum style --foreground 3 "  WARN    $link exists but is not a symlink — skipping"
+      else
+        ln -s "$skill_path" "$link"
+        gum style --foreground 2 "  link    $link"
+        any_change=true
+      fi
+      ;;
+    unlink)
+      rm "$link"
+      gum style --foreground 1 "  unlink  $link"
+      any_change=true
+      ;;
+    skip)
+      if [[ -L "$link" ]]; then
+        gum style --foreground 2 "  installed    $link"
+      else
+        gum style --faint       "  not linked   $link"
+      fi
+      ;;
+  esac
+done
+
+echo ""
+if $any_change; then
+  gum style --bold --foreground 2 "Done."
+else
+  gum style --faint "No changes made."
+fi
