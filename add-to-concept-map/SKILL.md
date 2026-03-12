@@ -56,7 +56,7 @@ Extend an existing Concept Map by adding one or more new concepts with meaningfu
    - All existing edges (with any modifications)
    - The new edges
 
-   Maintain the same graph ID and guiding question.
+   Maintain the same graph ID and guiding question. See the `create_concept_map` MCP tool description for complete VGL syntax and rules.
 
 6. **Render Updated Map** — call the `create_concept_map` MCP tool with the updated VGL code. The tool should return a PNG image.
 

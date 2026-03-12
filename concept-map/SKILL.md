@@ -31,26 +31,3 @@ Guide the user through creating a Concept Map and render it using the `create_co
 
 7. **Present Result** — show the rendered map and list all propositions as readable sentences. The user can ask for adjustments if needed — no need to prompt them.
 
-## Quality Criteria
-
-A good concept map has:
-- Concepts that all directly answer the guiding question
-- Diverse relationship types (not all "is a" or "has")
-- Multi-directional connections forming a network, not a chain or spoke
-- Every concept connected to at least 2 others
-- No simple opposite relationship pairs
-- All propositions readable as natural, falsifiable sentences
-
-## Example of Good vs. Bad Relationships
-
-**BAD (simple opposites to avoid):**
-- Paul → "is father of" → Peter
-- Peter → "is son of" → Paul
-(This is just the same relationship reversed)
-
-**GOOD (diverse, multi-directional):**
-- Font → "is a variant of" → Typeface
-- Typeface → "defines" → Glyph
-- Font → "renders" → Text
-- Glyph → "composes" → Text
-(Multiple different relationships creating a network)
