@@ -28,13 +28,21 @@ fi
 # ── step 1: choose targets ────────────────────────────────────────────────────
 gum style --bold "Which tools do you want to register skills for?"
 
+# Pre-select only targets whose config directories already exist
+installed=""
+for i in "${!TARGET_NAMES[@]}"; do
+  parent_dir="$(dirname "${TARGET_PATHS[$i]}")"
+  [[ -d "$parent_dir" ]] && installed="${installed:+$installed,}${TARGET_NAMES[$i]}"
+done
+
 CHOSEN_TARGETS=()
+gum_target_flags=(--no-limit --header "Space to toggle, Enter to confirm")
+[[ -n "$installed" ]] && gum_target_flags+=("--selected=$installed")
+
 while IFS= read -r line; do
   [[ -n "$line" ]] && CHOSEN_TARGETS+=("$line")
 done < <(
-  gum choose --no-limit --selected="claude,cursor" \
-             --header "Space to toggle, Enter to confirm" \
-             "${TARGET_NAMES[@]}"
+  gum choose "${gum_target_flags[@]}" "${TARGET_NAMES[@]}"
 )
 
 if [[ ${#CHOSEN_TARGETS[@]} -eq 0 ]]; then
@@ -60,7 +68,13 @@ for target in "${CHOSEN_TARGETS[@]}"; do
   gum style --bold --margin "1 0 0 0" "~/.${target}/skills — select skills to register:"
 
   gum_flags=(--header "Space to toggle, Enter to confirm")
-  [[ -n "$already" ]] && gum_flags+=("--selected=$already")
+  if [[ -n "$already" ]]; then
+    gum_flags+=("--selected=$already")
+  else
+    # Fresh install: pre-select all skills so the flow is opt-out
+    all_skills="$(IFS=,; echo "${SKILLS[*]}")"
+    gum_flags+=("--selected=$all_skills")
+  fi
 
   CHOSEN_SKILLS=()
   while IFS= read -r line; do
