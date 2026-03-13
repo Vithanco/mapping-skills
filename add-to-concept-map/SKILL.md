@@ -3,7 +3,7 @@ name: add-to-concept-map
 description: Add new concepts to an existing Concept Map, proposing concepts ordered by relationship richness, or integrating user-provided concepts.
 ---
 
-Extend an existing Concept Map by adding one or more new concepts with meaningful relationships. This skill assumes a concept map already exists in the conversation context.
+Extend an existing Concept Map by adding one or more new concepts with meaningful relationships. This skill assumes a concept map already exists in the conversation context. See the `create_concept_map` MCP tool description for VGL syntax and quality rules.
 
 ## Steps
 
@@ -12,7 +12,7 @@ Extend an existing Concept Map by adding one or more new concepts with meaningfu
    - The existing concepts
    - The existing relationships/propositions
 
-   If no map exists, inform the user they should use `/core-concept-map` first.
+   If no map exists, inform the user they should use `/concept-map` first.
 
 2. **Analyze User Intent** — understand what the user wants from their message. This is critical — the user's input determines what to add. There are three modes:
 
@@ -37,18 +37,12 @@ Extend an existing Concept Map by adding one or more new concepts with meaningfu
 
 3. **Identify Relations for New Concept(s)** — for whatever concepts are being added:
    - Identify how each new concept relates to existing concepts
-   - Ensure diverse, meaningful relationships (not just "has" or "is a")
    - Consider both directions (new → existing AND existing → new)
    - Look for opportunities to reuse existing relations
    - Aim for at least 2-3 new relationships per added concept
    - Existing propositions may need to be modified or replaced if the new concepts refine them (e.g., a direct link A→B may be replaced by A→C→B when C is inserted between them)
 
-4. **Form New Propositions** — list all propositions (existing + new) as plain sentences. Verify internally:
-   - Every concept appears in at least 2-3 propositions (richly connected)
-   - Propositions are readable and falsifiable
-   - **Check verb agreement**: Relation verbs must match the subject's number
-   - New concept integrates into the existing network
-   - Do NOT ask for confirmation — proceed directly to rendering.
+4. **Form New Propositions** — list all propositions (existing + new) as plain sentences. Verify internally that they satisfy the rules in the tool description. Do NOT ask for confirmation — proceed directly to rendering.
 
 5. **Update VGL** — regenerate the COMPLETE VGL code including:
    - All existing concepts and relations (with any modifications)
@@ -102,12 +96,3 @@ Example:
    - Designer → creates → Typeface
    - Typeface → is created by → Designer
 ```
-
-## Quality Criteria
-
-Good concept additions:
-- Integrate with 2+ existing concepts
-- Create diverse relationship types
-- Enhance the network structure (not just linear additions)
-- Maintain readability of all propositions
-- Don't create isolated clusters

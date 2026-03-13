@@ -3,7 +3,7 @@ name: concept-map-review
 description: Review a Concept Map's propositions for readability, correctness, and completeness.
 ---
 
-Review an existing Concept Map by examining every proposition. The input can be VGL code, a file path to a `.vgl` file, or a previously rendered map from this conversation.
+Review an existing Concept Map by examining every proposition against the quality rules in the `create_concept_map` MCP tool description. The input can be VGL code, a file path to a `.vgl` file, or a previously rendered map from this conversation.
 
 ## Steps
 
