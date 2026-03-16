@@ -19,4 +19,6 @@ Guide the user through creating a Concept Map and render it using the `create_co
 
 6. **Render** — call the `create_concept_map` MCP tool with the VGL code.
 
-7. **Present Result** — show the rendered map and list all propositions as readable sentences. The user can ask for adjustments if needed — no need to prompt them.
+7. **Quality refinement** — check any quality indicators returned by the tool (via stdErr or output). If issues are flagged (e.g. isolated concepts, low relation-to-concept ratio, weak propositions, spoke or chain topology), automatically apply improvements and re-render a refined version by calling `create_concept_map` again. Do this without asking the user.
+
+8. **Present Result** — show the rendered map and list all propositions as readable sentences. The user can ask for adjustments if needed — no need to prompt them.

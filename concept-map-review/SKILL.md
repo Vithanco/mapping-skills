@@ -14,6 +14,8 @@ Review an existing Concept Map by examining every proposition against the qualit
    - Is the relation label a clear, concise verb or phrase?
    - **Does the verb agree with the subject?** (Plural concepts need plural verbs: "LLMs prevent" not "LLMs prevents"; singular concepts need singular verbs: "Learning enables" not "Learning enable")
    - Would someone unfamiliar with the domain understand it?
+   - **Are abbreviations introduced properly?** The first use of an abbreviation must spell out the full term: e.g. `Gross National Product (GNP)`, not just `GNP`.
+   - **Are concept labels nouns?** Concept labels should be nouns or noun phrases (things, ideas, entities), not actions, sentences, or verb phrases. Flag labels like "How we understand things" — suggest "Understanding" instead.
    Flag any that sound awkward or unclear and suggest improvements.
 
 3. **Check Correctness** — for each proposition, ask:
@@ -43,11 +45,11 @@ Review an existing Concept Map by examining every proposition against the qualit
    - Are there redundant or near-duplicate concepts? Duplicates should be clearly stated as as (e.g. via an also known as ("aka") relationship).
    - Are EmphasizedConcepts used sparingly and only for the most relevant concepts?
 
-6. **Check Topology** — assess the overall map structure against three known typologies (Kinchin et al.):
+6. **Check Topology** — use the quality indicators returned by the `create_concept_map` MCP tool (via stdErr or output) as primary evidence, then assess the overall map structure against three known typologies (Kinchin et al.):
    - **Spoke**: One central concept connects to all others, but peripheral concepts have no relationships with each other. This is a list disguised as a map — it indicates superficial understanding. Look for a concept where most/all other concepts connect ONLY through it.
    - **Chain**: A linear sequence where each concept connects to at most one predecessor and one successor. Only one path through the map. Fragile and indicates sequential thinking.
    - **Network**: Multiple paths between concepts, most concepts connect to 2+ others. This is the goal.
-   - Use the relation-to-concept ratio from the quality metrics (reported by the `create_concept_map` MCP tool) as supporting evidence: ratios below 1.0 suggest chain or spoke patterns; ratios above 1.2 suggest a network.
+   - Use the relation-to-concept ratio from the tool's quality metrics as supporting evidence: ratios below 1.0 suggest chain or spoke patterns; ratios above 1.2 suggest a network.
    - If the map is a spoke, suggest: "How do the outer concepts relate to each other?"
    - If the map is a chain, suggest: "Are there shortcuts or alternative paths between concepts?"
 

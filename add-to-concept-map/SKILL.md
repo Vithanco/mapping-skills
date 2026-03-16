@@ -52,9 +52,11 @@ Extend an existing Concept Map by adding one or more new concepts with meaningfu
 
    Maintain the same graph ID and guiding question. See the `create_concept_map` MCP tool description for complete VGL syntax and rules.
 
-6. **Render Updated Map** — call the `create_concept_map` MCP tool with the updated VGL code. The tool should return a PNG image.
+6. **Render Updated Map** — call the `create_concept_map` MCP tool with the updated VGL code.
 
-7. **Present Result** — show the rendered concept map and list the new propositions as readable sentences. Summarize:
+7. **Quality refinement** — check any quality indicators returned by the tool (via stdErr or output). If issues are flagged (e.g. isolated concepts, low relation-to-concept ratio, weak propositions, spoke or chain topology), automatically apply improvements and re-render a refined version by calling `create_concept_map` again. Do this without asking the user.
+
+8. **Present Result** — show the rendered concept map and list the new propositions as readable sentences. Summarize:
    - The new concept(s) added
    - The new propositions created
    - What changed from the previous version (added, modified, or removed propositions)
