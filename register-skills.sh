@@ -87,7 +87,7 @@ for target in "${CHOSEN_TARGETS[@]}"; do
     link="$target_dir/$skill"
     is_linked=false;  [[ -L "$link" ]] && is_linked=true
     is_chosen=false
-    for s in "${CHOSEN_SKILLS[@]}"; do
+    for s in ${CHOSEN_SKILLS[@]+"${CHOSEN_SKILLS[@]}"}; do
       [[ "$s" == "$skill" ]] && is_chosen=true && break
     done
 
