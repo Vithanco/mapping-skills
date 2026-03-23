@@ -1,6 +1,6 @@
 # mapping-skills
 
-Skills for creating and working with Concept Maps.
+Skills for creating and working with Concept Maps and Timelines.
 
 ## Registering skills
 
