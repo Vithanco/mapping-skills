@@ -2,6 +2,38 @@
 
 Skills for creating and working with Concept Maps and Timelines.
 
+## MCP Server
+
+The skills require the [VGraph MCP server](https://mcp.vithanco.com). The registration script configures this automatically in `~/.claude/settings.json` (Claude) or `~/.cursor/mcp.json` (Cursor).
+
+<details><summary>Manual configuration</summary>
+
+**Claude Code** — add to `~/.claude/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "vgraph": {
+      "url": "https://mcp.vithanco.com/mcp"
+    }
+  }
+}
+```
+
+**Cursor** — add to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "vgraph": {
+      "url": "https://mcp.vithanco.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
 ## Registering skills
 
 Run the interactive registration script to symlink skills into Claude and/or Cursor:

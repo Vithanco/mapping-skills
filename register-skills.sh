@@ -13,6 +13,47 @@ if ! command -v gum &>/dev/null; then
   echo "gum is not installed. Run: brew install gum"
   exit 1
 fi
+if ! command -v jq &>/dev/null; then
+  echo "jq is not installed. Run: brew install jq"
+  exit 1
+fi
+
+# ── MCP server constants ────────────────────────────────────────────────────
+VGRAPH_MCP_NAME="vgraph"
+VGRAPH_MCP_URL="https://mcp.vithanco.com/mcp"
+CLAUDE_MCP_CONFIG="$HOME/.claude/settings.json"
+CURSOR_MCP_CONFIG="$HOME/.cursor/mcp.json"
+
+# ── configure MCP server function ────────────────────────────────────────────
+configure_mcp_server() {
+  local config_file="$1"
+  local mcp_entry='{"url":"'"$VGRAPH_MCP_URL"'"}'
+
+  if [[ ! -f "$config_file" ]]; then
+    echo '{"mcpServers":{"'"$VGRAPH_MCP_NAME"'":'"$mcp_entry"'}}' | jq . > "$config_file"
+    return 0  # created
+  fi
+
+  # Check if vgraph server already configured with the correct URL
+  local existing_url
+  existing_url=$(jq -r '.mcpServers.'"$VGRAPH_MCP_NAME"'.url // empty' "$config_file" 2>/dev/null)
+  if [[ "$existing_url" == "$VGRAPH_MCP_URL" ]]; then
+    return 1  # already configured
+  fi
+
+  # Warn if overwriting a different URL
+  if [[ -n "$existing_url" ]]; then
+    if ! gum confirm "MCP server '$VGRAPH_MCP_NAME' already configured with a different URL ($existing_url). Overwrite?"; then
+      return 1  # user declined
+    fi
+  fi
+
+  # Merge: add/update .mcpServers.vgraph
+  local tmp="${config_file}.tmp.$$"
+  jq '.mcpServers //= {} | .mcpServers.'"$VGRAPH_MCP_NAME"' = '"$mcp_entry" "$config_file" > "$tmp" \
+    && mv "$tmp" "$config_file"
+  return 0  # configured
+}
 
 # ── collect available skills ──────────────────────────────────────────────────
 SKILLS=()
@@ -136,6 +177,25 @@ for entry in "${ACTIONS[@]}"; do
       fi
       ;;
   esac
+done
+
+# ── step 4: configure MCP server ────────────────────────────────────────────
+echo ""
+gum style --bold "Configuring VGraph MCP server..."
+
+for target in "${CHOSEN_TARGETS[@]}"; do
+  case "$target" in
+    claude) config_file="$CLAUDE_MCP_CONFIG" ;;
+    cursor) config_file="$CURSOR_MCP_CONFIG" ;;
+    *) continue ;;
+  esac
+
+  if configure_mcp_server "$config_file"; then
+    gum style --foreground 2 "  configured  $config_file"
+    any_change=true
+  else
+    gum style --foreground 2 "  exists      $config_file (vgraph MCP already configured)"
+  fi
 done
 
 echo ""
