@@ -1,6 +1,6 @@
 # mapping-skills
 
-Skills for creating and working with Concept Maps and Timelines.
+Skills for creating and working with Concept Maps, IBIS diagrams, and Timelines.
 
 ## MCP Server
 
