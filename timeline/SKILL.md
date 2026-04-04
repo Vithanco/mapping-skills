@@ -32,7 +32,7 @@ Guide the user through creating a Timeline and render it using the `create_timel
    - Influence edges have meaningful labels where the causation isn't obvious
    If issues are found, automatically fix and re-render without asking the user.
 
-9. **Present Result** — show the rendered timeline and summarise:
+9. **Present Result** — **Display the PNG image returned by the MCP tool to the user as the first thing in your response** (the tool returns the rendered diagram as inline image content — surface it directly, do not just describe it). Then summarise:
    - The time span covered
    - Number of events and tracks
    - Key influence chains (A caused B which led to C)

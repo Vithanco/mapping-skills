@@ -44,7 +44,7 @@ Modify an existing IBIS diagram based on user input. This skill assumes an IBIS 
 
 6. **Quality refinement** — check any quality indicators returned by the tool (via stdErr or output). If issues are flagged (e.g. unanswered questions, tree structure violations), automatically apply improvements and re-render by calling `create_ibis` again. Do this without asking the user.
 
-7. **Present Result** — show the rendered SVG diagram. Summarize:
+7. **Present Result** — **Display the PNG image returned by the MCP tool to the user as the first thing in your response** (the tool returns the rendered diagram as inline image content — surface it directly, do not just describe it). Summarize:
    - What changed (added, modified, removed nodes/edges)
    - Updated totals (e.g., "Now 4 Questions, 6 Answers, 8 Pros, 5 Cons")
 

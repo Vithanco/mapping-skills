@@ -56,7 +56,7 @@ Extend an existing Concept Map by adding one or more new concepts with meaningfu
 
 7. **Quality refinement** — check any quality indicators returned by the tool (via stdErr or output). If issues are flagged (e.g. isolated concepts, low relation-to-concept ratio, weak propositions, spoke or chain topology), automatically apply improvements and re-render a refined version by calling `create_concept_map` again. Do this without asking the user.
 
-8. **Present Result** — show the rendered concept map and list the new propositions as readable sentences. Summarize:
+8. **Present Result** — **Display the PNG image returned by the MCP tool to the user as the first thing in your response** (the tool returns the rendered diagram as inline image content — surface it directly, do not just describe it). Then list the new propositions as readable sentences. Summarize:
    - The new concept(s) added
    - The new propositions created
    - What changed from the previous version (added, modified, or removed propositions)

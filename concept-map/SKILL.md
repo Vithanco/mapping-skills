@@ -21,4 +21,4 @@ Guide the user through creating a Concept Map and render it using the `create_co
 
 7. **Quality refinement** — check any quality indicators returned by the tool (via stdErr or output). If issues are flagged (e.g. isolated concepts, low relation-to-concept ratio, weak propositions, spoke or chain topology), automatically apply improvements and re-render a refined version by calling `create_concept_map` again. Do this without asking the user.
 
-8. **Present Result** — show the rendered map and list all propositions as readable sentences. The user can ask for adjustments if needed — no need to prompt them.
+8. **Present Result** — **Display the PNG image returned by the MCP tool to the user as the first thing in your response** (the tool returns the rendered diagram as inline image content — surface it directly, do not just describe it). Then list all propositions as readable sentences. The user can ask for adjustments if needed — no need to prompt them.

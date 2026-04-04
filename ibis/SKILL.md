@@ -21,7 +21,7 @@ Guide the user through creating an IBIS diagram and render it using the `create_
 
 7. **Quality refinement** — check any quality indicators returned by the tool (via stdErr or output). If issues are flagged (e.g. unanswered questions, tree structure violations), automatically apply improvements and re-render by calling `create_ibis` again. Do this without asking the user.
 
-8. **Present Result** — show the rendered diagram and list the argument structure as an indented tree:
+8. **Present Result** — **Display the PNG image returned by the MCP tool to the user as the first thing in your response** (the tool returns the rendered diagram as inline image content — surface it directly, do not just describe it). Then list the argument structure as an indented tree:
    - Question → Answer → Pro / Con → sub-Question → …
 
 9. **Suggest Next Steps** — offer the user concrete follow-up actions to hand off to `/change-ibis`:

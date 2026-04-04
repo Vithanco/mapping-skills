@@ -61,7 +61,7 @@ Extend an existing Timeline by adding new events, time points, or tracks with me
 
 7. **Quality refinement** — check any quality indicators returned by the tool. Also verify alignment and temporal consistency. If issues are found, automatically fix and re-render without asking the user.
 
-8. **Present Result** — show the rendered timeline and summarise:
+8. **Present Result** — **Display the PNG image returned by the MCP tool to the user as the first thing in your response** (the tool returns the rendered diagram as inline image content — surface it directly, do not just describe it). Then summarise:
    - The new event(s) and time point(s) added
    - The new influence edges created
    - What changed from the previous version (added, modified, or removed elements)
