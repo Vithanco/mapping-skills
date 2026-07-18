@@ -19,15 +19,15 @@ if ! command -v jq &>/dev/null; then
 fi
 
 # ── MCP server constants ────────────────────────────────────────────────────
-VGRAPH_MCP_NAME="vgraph"
+VGRAPH_MCP_NAME="vithanco"
 VGRAPH_MCP_URL="https://mcp.vithanco.com/mcp"
-CLAUDE_MCP_CONFIG="$HOME/.claude/settings.json"
+CLAUDE_MCP_CONFIG="$HOME/.claude.json"
 CURSOR_MCP_CONFIG="$HOME/.cursor/mcp.json"
 
 # ── configure MCP server function ────────────────────────────────────────────
 configure_mcp_server() {
   local config_file="$1"
-  local mcp_entry='{"url":"'"$VGRAPH_MCP_URL"'"}'
+  local mcp_entry='{"type":"http","url":"'"$VGRAPH_MCP_URL"'"}'
 
   if [[ ! -f "$config_file" ]]; then
     echo '{"mcpServers":{"'"$VGRAPH_MCP_NAME"'":'"$mcp_entry"'}}' | jq . > "$config_file"
@@ -194,7 +194,7 @@ for target in "${CHOSEN_TARGETS[@]}"; do
     gum style --foreground 2 "  configured  $config_file"
     any_change=true
   else
-    gum style --foreground 2 "  exists      $config_file (vgraph MCP already configured)"
+    gum style --foreground 2 "  exists      $config_file ($VGRAPH_MCP_NAME MCP already configured)"
   fi
 done
 
