@@ -33,7 +33,8 @@ gemini extensions install https://github.com/Vithanco/mapping-skills
 `https://github.com/Vithanco/mapping-skills` with your agent's plugin command.
 
 **Any other agent that reads [Agent Skills](https://agentskills.io)**: copy the folders in
-`skills/` into its skills directory. Keep `vgraph` beside the others; they use it.
+`skills/` into `~/.agents/skills`, or a project's `.agents/skills`: one copy that every
+agent reading that folder shares. Keep `vgraph` beside the others; they use it.
 
 ## The skills
 
