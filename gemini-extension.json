@@ -1,0 +1,5 @@
+{
+  "name": "vithanco",
+  "version": "1.0.17",
+  "description": "Draw and review IBIS maps, Concept Maps, Timelines and other Vithanco diagrams, locally: the engine runs in Node, without a server."
+}
