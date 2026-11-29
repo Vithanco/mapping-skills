@@ -1,64 +1,69 @@
 # mapping-skills
 
-Skills that teach Claude, Cursor and other AI assistants to build and review
-Concept Maps, IBIS diagrams and Timelines with [Vithanco](https://vithanco.com).
+A plugin that teaches AI agents to draw and review diagrams with
+[Vithanco](https://vithanco.com): IBIS maps, Concept Maps, Timelines, and the other
+notations VGraph knows.
 
-## MCP Server
+The engine comes with it. The `vgraph` skill carries the same WebAssembly that runs the
+editor at vithanco.com, and a small Node script to run it, so diagrams are drawn on your
+machine: no server, no network, no MCP. The agent writes VGL, the script writes an SVG and
+reports what the notation's checks found, and the agent fixes those before showing you the
+result. The SVG carries its VGL, so it opens again, editable, in the
+[editor](https://vithanco.com/editor/).
 
-The skills draw through the [VGraph MCP server](https://github.com/Vithanco/vgraph-mcp).
-The registration script configures it in `~/.claude.json` (Claude Code) or
-`~/.cursor/mcp.json` (Cursor).
+Needs Node 20 or newer.
 
-<details><summary>Manual configuration</summary>
+## Installing
 
-**Claude Code**:
+**Claude Code**
+
+```text
+/plugin marketplace add Vithanco/mapping-skills
+/plugin install vithanco@vithanco
+```
+
+**Gemini CLI**
 
 ```bash
-claude mcp add --transport http --scope user vithanco https://mcp.vithanco.com/mcp
+gemini extensions install https://github.com/Vithanco/mapping-skills
 ```
 
-**Cursor** — add to `~/.cursor/mcp.json`:
+**Codex, Cursor, GitHub Copilot and other agents that read
+[Agent Plugins](https://agent-plugins.org)**: install
+`https://github.com/Vithanco/mapping-skills` with your agent's plugin command.
 
-```json
-{
-  "mcpServers": {
-    "vithanco": {
-      "url": "https://mcp.vithanco.com/mcp"
-    }
-  }
-}
-```
+**Any other agent that reads [Agent Skills](https://agentskills.io)**: copy the folders in
+`skills/` into its skills directory. Keep `vgraph` beside the others; they use it.
 
-</details>
+## The skills
 
-## Registering skills
-
-Run the interactive registration script to symlink skills into Claude and/or Cursor:
-
-```bash
-./register-skills.sh
-```
-
-Requires [`gum`](https://github.com/charmbracelet/gum) and `jq` (`brew install gum jq`).
-
-The script will ask:
-1. **Which tools** to register for — `claude` (`~/.claude/skills`) and/or `cursor` (`~/.cursor/skills`)
-2. **Which skills** to register per tool — already-linked skills are pre-selected
-
-At the end it prints the result for each skill:
-- `link` — symlink created
-- `unlink` — symlink removed
-- `installed` — already linked, no change
-- `not linked` — not linked, no change
+| Skill | Does |
+|---|---|
+| `vgraph` | Draws VGL to SVG and runs the notation's checks; the others use it |
+| `ibis`, `change-ibis`, `ibis-review` | Create, change and review IBIS maps |
+| `concept-map`, `add-to-concept-map`, `concept-map-review` | The same for Concept Maps |
+| `timeline`, `add-to-timeline`, `timeline-review` | The same for Timelines |
 
 ## Contributing
 
-Most notations have no skill yet. The server already draws causal loop
-diagrams (`create_cld`), so a CLD skill is a good place to start. A skill is
-mostly a clear description of how a method works; you do not need to write
-code. Open an issue or a pull request; [VGraph's CONTRIBUTING](https://github.com/Vithanco/VGraph/blob/main/CONTRIBUTING.md)
+Most notations have no skill yet. The `vgraph` skill already carries a guide for causal
+loop diagrams (`references/cld.md`), so a CLD skill is a good place to start. A skill is
+mostly a clear description of how a method works; you do not need to write code. Open an
+issue or a pull request; [VGraph's CONTRIBUTING](https://github.com/Vithanco/VGraph/blob/main/CONTRIBUTING.md)
 explains how the project works.
+
+`node --test tests/*.test.mjs` checks the script, the manifests and the skills.
+
+## Updating the engine
+
+VGraph releases the plugin with its other engine consumers: `just plugins-setup` clones
+this repository into VGraph, `just plugins-release` bumps it, `just release` copies the
+engine in and `just publish-skills` commits and tags it. By hand,
+`dev/update-engine.sh [path/to/VGraph]` copies the engine VGraph built, with its NOTICE
+and the VGL guides, and refuses one that is not on VGraph's main; `./release.sh` bumps
+the version in every agent's manifest and then copies the engine.
 
 ## Licence
 
-Apache 2.0, see [LICENSE](LICENSE).
+Apache 2.0, see [LICENSE](LICENSE). The engine's third-party works are listed in
+[NOTICE](NOTICE).
