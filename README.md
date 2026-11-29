@@ -52,7 +52,7 @@ mostly a clear description of how a method works; you do not need to write code.
 issue or a pull request; [VGraph's CONTRIBUTING](https://github.com/Vithanco/VGraph/blob/main/CONTRIBUTING.md)
 explains how the project works.
 
-`node --test tests/` checks the script, the manifests and the skills.
+`node --test tests/*.test.mjs` checks the script, the manifests and the skills.
 
 ## Updating the engine
 
