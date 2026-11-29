@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Copy the engine VGraph's `just release` built into the vgraph skill.
 #
-#   dev/update-engine.sh [path/to/VGraph]   # default: ../VGraph
+#   dev/update-engine.sh [path/to/VGraph]   # default: the folder holding this repo,
+#                                           # where VGraph's `just plugins-setup` clones it
 #
 # Committed, unlike in vgraph-mcp: plugins install straight from git, so the
 # engine has to be in the repository. VGraph's check refuses a build that is
@@ -9,7 +10,7 @@
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-VGRAPH=$(cd "${1:-$HERE/../VGraph}" && pwd)
+VGRAPH=$(cd "${1:-$HERE/..}" && pwd)
 ENGINE="$HERE/skills/vgraph/scripts/engine"
 SHIM="$VGRAPH/vgraph-mcp/node_modules/@bjorn3/browser_wasi_shim"
 

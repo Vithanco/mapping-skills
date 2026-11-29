@@ -56,10 +56,12 @@ explains how the project works.
 
 ## Updating the engine
 
-`dev/update-engine.sh [path/to/VGraph]` copies the engine VGraph's `just release` built,
-with its NOTICE and the VGL guides, and refuses one that is not on VGraph's main. Bump
-`version` in `plugin.json`, `.claude-plugin/plugin.json` and `gemini-extension.json` to
-VGraph's.
+VGraph releases the plugin with its other engine consumers: `just plugins-setup` clones
+this repository into VGraph, `just plugins-release` bumps it, `just release` copies the
+engine in and `just publish-skills` commits and tags it. By hand,
+`dev/update-engine.sh [path/to/VGraph]` copies the engine VGraph built, with its NOTICE
+and the VGL guides, and refuses one that is not on VGraph's main; `./release.sh` bumps
+the version in every agent's manifest and then copies the engine.
 
 ## Licence
 
