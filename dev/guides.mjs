@@ -2,11 +2,11 @@
 // whose descriptions are generated from the Swift MCP server: one source for
 // what the model is taught, whichever way it draws.
 //
-//   node dev/guides.mjs <path/to/tools.json>
+//   node dev/guides.mjs <path/to/tools.json> [out-dir]
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
-const OUT = path.resolve(import.meta.dirname, '../skills/vgraph/references');
+const OUT = process.argv[3] ?? path.resolve(import.meta.dirname, '../skills/vgraph/references');
 const tools = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 
 rmSync(OUT, { recursive: true, force: true });

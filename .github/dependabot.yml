@@ -1,0 +1,10 @@
+# A new engine or MCP server release arrives as a pull request bumping package.json.
+# Its tests fail until `just update-engine` has copied the new engine and guides in
+# and the result is pushed to the same pull request.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies"]

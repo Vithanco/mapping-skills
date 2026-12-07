@@ -53,16 +53,22 @@ mostly a clear description of how a method works; you do not need to write code.
 issue or a pull request; [VGraph's CONTRIBUTING](https://github.com/Vithanco/VGraph/blob/main/CONTRIBUTING.md)
 explains how the project works.
 
-`node --test tests/*.test.mjs` checks the script, the manifests and the skills.
+`just test` checks the script, the manifests, the skills, and that the committed engine
+and guides are the pinned ones.
 
-## Updating the engine
+## Updating the engine and releasing
 
-VGraph releases the plugin with its other engine consumers: `just plugins-setup` clones
-this repository into VGraph, `just plugins-release` bumps it, `just release` copies the
-engine in and `just publish-skills` commits and tags it. By hand,
-`dev/update-engine.sh [path/to/VGraph]` copies the engine VGraph built, with its NOTICE
-and the VGL guides, and refuses one that is not on VGraph's main; `./release.sh` bumps
-the version in every agent's manifest and then copies the engine.
+The engine is committed in `skills/vgraph/scripts/engine`, because agents install the
+plugin from git. It comes from [`@vithanco/vgraph`](https://www.npmjs.com/package/@vithanco/vgraph),
+and the VGL guides from `@vithanco/vgraph-mcp`, at the versions `package.json` pins.
+After changing a pin, `just update-engine` copies both in.
+
+The plugin has its own version:
+
+```bash
+just release minor   # or patch, major, X.Y.Z: every agent's manifest, pushed to main for CI
+just publish         # once CI has passed: the tag agents install from
+```
 
 ## Licence
 

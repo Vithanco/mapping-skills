@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Where the vgraph skill's committed engine and guides come from: `just update-engine` copies them out of these packages.",
+  "devDependencies": {
+    "@vithanco/vgraph": "1.3.1",
+    "@vithanco/vgraph-mcp": "1.0.17"
+  }
+}

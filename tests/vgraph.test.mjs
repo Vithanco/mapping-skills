@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -98,13 +97,6 @@ test('without a command it says how to use it', () => {
     const r = vgraph();
     assert.equal(r.status, 2);
     assert.match(r.stderr, /render/);
-});
-
-test('the engine is the build its record names', () => {
-    const engine = path.join(ROOT, 'skills/vgraph/scripts/engine');
-    const [, sum] = readFileSync(path.join(engine, 'VGRAPH_BUILD'), 'utf8').trim().split(/\s+/);
-    const actual = createHash('sha256').update(readFileSync(path.join(engine, 'VGraphWasm.wasm'))).digest('hex');
-    assert.equal(actual, sum);
 });
 
 test('the script runs from any working directory', () => {
