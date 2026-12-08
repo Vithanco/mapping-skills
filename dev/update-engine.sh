@@ -1,31 +1,29 @@
 #!/usr/bin/env bash
-# Copy the engine VGraph's `just release` built into the vgraph skill.
+# Copy the engine and the VGL guides out of the packages package.json pins into
+# the vgraph skill. Run after changing a pin; tests/engine.test.mjs fails until then.
 #
-#   dev/update-engine.sh [path/to/VGraph]   # default: the folder holding this repo,
-#                                           # where VGraph's `just plugins-setup` clones it
+#   dev/update-engine.sh
 #
-# Committed, unlike in vgraph-mcp: plugins install straight from git, so the
-# engine has to be in the repository. VGraph's check refuses a build that is
-# not on its origin/main or that its sources have moved past.
+# Committed, unlike everywhere else the engine goes: agents install the plugin
+# straight from git, with no npm install.
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-VGRAPH=$(cd "${1:-$HERE/..}" && pwd)
-ENGINE="$HERE/skills/vgraph/scripts/engine"
-SHIM="$VGRAPH/vgraph-mcp/node_modules/@bjorn3/browser_wasi_shim"
+cd "$HERE"
+ENGINE=skills/vgraph/scripts/engine
+PKG=node_modules/@vithanco/vgraph
+SHIM=node_modules/@bjorn3/browser_wasi_shim
 
-[ -d "$SHIM" ] || { echo "No WASI shim at $SHIM: run 'npm install' in VGraph/vgraph-mcp." >&2; exit 1; }
+[ -d "$PKG" ] && [ -d "$SHIM" ] || { echo "No engine package: run 'npm ci' first." >&2; exit 1; }
 
 rm -rf "$ENGINE"
 mkdir -p "$ENGINE/wasi"
-for f in VGraphWasm.wasm VGRAPH_BUILD instantiate.js runtime.js bridge-js.js; do
-    cp "$VGRAPH/website/Package/$f" "$ENGINE/"
+for f in VGraphWasm.wasm instantiate.js runtime.js bridge-js.js; do
+    cp "$PKG/Package/$f" "$ENGINE/"
 done
 cp "$SHIM"/dist/*.js "$SHIM"/LICENSE-MIT "$SHIM"/LICENSE-APACHE "$ENGINE/wasi/"
 grep '"version"' "$SHIM/package.json" | tr -d ' ,' > "$ENGINE/wasi/VERSION"
-
-( cd "$VGRAPH" && ./scripts/check-engine-build.sh "$ENGINE" >/dev/null )
 # Every package that embeds the engine ships its NOTICE.
-cp "$VGRAPH/NOTICE" "$HERE/NOTICE"
-node "$HERE/dev/guides.mjs" "$VGRAPH/vgraph-mcp/tools.json"
-echo "Engine $(cut -c1-12 "$ENGINE/VGRAPH_BUILD") copied to skills/vgraph/scripts/engine."
+cp "$PKG/NOTICE" NOTICE
+node dev/guides.mjs node_modules/@vithanco/vgraph-mcp/tools.json
+echo "Engine $(node -p "require('./$PKG/package.json').version") copied to $ENGINE."

@@ -9,7 +9,8 @@ import { WASI, File, OpenFile, ConsoleStdout, PreopenDirectory } from './engine/
 const USAGE = `usage:
   node vgraph.mjs render <file.vgl> [--out <file.svg>] [--view <name>]
   node vgraph.mjs check <file.vgl> [--view <name>]
-  node vgraph.mjs describe <Notation>`;
+  node vgraph.mjs describe <Notation>
+  node vgraph.mjs version`;
 
 const ENGINE = path.join(import.meta.dirname, 'engine');
 
@@ -47,7 +48,9 @@ function finish(result, status = 0) {
 
 const [command, target, ...rest] = process.argv.slice(2);
 
-if (command === 'describe' && target) {
+if (command === 'version') {
+    console.log((await loadEngine()).engineVersion());
+} else if (command === 'describe' && target) {
     const markdown = (await loadEngine()).describeNotation(target);
     if (markdown.startsWith('Error')) {
         console.error(markdown);

@@ -41,12 +41,6 @@ test('the plugin needs no MCP server: the engine ships in the vgraph skill', () 
     assert.equal(gemini.mcpServers, undefined);
 });
 
-test('the plugin carries the engine VGraph released', () => {
-    const [commit] = readFileSync(path.join(ROOT, 'skills/vgraph/scripts/engine/VGRAPH_BUILD'), 'utf8').split(/\s+/);
-    assert.match(commit, /^[0-9a-f]{40}$/);
-    assert.match(agentPlugin.version, /^\d+\.\d+\.\d+$/);
-});
-
 const skills = readdirSync(path.join(ROOT, 'skills'));
 
 test('each skill is a folder whose SKILL.md names it', () => {
