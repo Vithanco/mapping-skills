@@ -1,10 +1,20 @@
 {
   "name": "vithanco",
-  "version": "1.0.17",
+  "version": "1.1.0",
   "description": "Draw and review IBIS maps, Concept Maps, Timelines and other Vithanco diagrams, locally: the engine runs in Node, without a server.",
-  "author": { "name": "Vithanco", "url": "https://vithanco.com" },
+  "author": {
+    "name": "Vithanco",
+    "url": "https://vithanco.com"
+  },
   "homepage": "https://vithanco.com",
   "repository": "https://github.com/Vithanco/mapping-skills",
   "license": "Apache-2.0",
-  "keywords": ["diagrams", "ibis", "concept-map", "timeline", "causal-loop-diagram", "vgl"]
+  "keywords": [
+    "diagrams",
+    "ibis",
+    "concept-map",
+    "timeline",
+    "causal-loop-diagram",
+    "vgl"
+  ]
 }
