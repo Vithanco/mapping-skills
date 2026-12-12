@@ -5,4 +5,4 @@ What changes for people who use the plugin. Versions up to 1.1.0 are
 
 ## Unreleased
 
-- New `bbs` skill: asks which business case it is for and draws the Benefit Breakdown Structure behind it.
+- New `bbs` skill: interviews you about a business case, from its investment objectives down to what the project delivers, and draws the Benefit Breakdown Structure behind it.
