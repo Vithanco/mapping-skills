@@ -20,7 +20,8 @@ node scripts/vgraph.mjs describe IBIS          # the notation's types, links and
 
 Read the guide for the notation before writing VGL: `references/ibis.md`,
 `references/concept-map.md`, `references/timeline.md` or `references/cld.md`. For other
-notations, `describe <Notation>` lists their node types and the links between them.
+notations, `describe <Notation>` lists their node types, the links between them, an example
+in VGL and what Vithanco checks.
 
 Save the VGL as a `.vgl` file in the user's working directory, named after the diagram, so
 the user keeps the source.
