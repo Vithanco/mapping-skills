@@ -14,15 +14,18 @@ Ask a few questions per message, one level at a time. Before moving down a level
 
 ## Steps
 
-1. **Find out what the business case is.** Read what the user already gave you: the request, attached documents, a business case or project proposal in their working directory. Ask for what is missing: which business case, for whom, and what is being invested. The diagram is titled "BBS for the ‹…› business case".
+1. **Find out what the business case is.** Read what the user already gave you: the request, attached documents, a business case or project proposal in their working directory. Ask for what is missing: which business case, for whom, what is being invested, and what drives it: the problems or pressures, inside or outside the organisation, that the investment answers. The diagram is titled "BBS for the ‹…› business case".
 
-2. **Investment Objectives**: why invest at all? Ask, then suggest. Aim for one to three, measurable where possible and linked to the organisation's strategy.
+2. **Investment Objectives**: what should the investment achieve, and which of those drivers does each objective address? Ask, then suggest. Aim for one to three, measurable where possible and linked to the organisation's strategy.
 
-3. **Benefits**: for each objective, which advantages would achieve it, and who gains them? A Benefit is agreed when a stakeholder would sign up for it, so ask who that is. Suggest Benefits the user has not named. Ask which objective each Benefit serves; one that serves none does not belong.
+3. **Benefits**: for each objective, which advantages would achieve it, and who gains them? Suggest Benefits the user has not named by asking what the organisation will be able to do that it cannot do now, what it will do better, and what it can stop doing; and whether a Benefit increases revenue, protects it, reduces costs or avoids them. For each Benefit ask:
+   - **Who owns it**: the stakeholder who would sign up for it. A Benefit nobody owns is not yet agreed.
+   - **How its arrival would show**: can it be measured today, can its size be estimated, can money be put on it?
+   - **Which objective it serves**: one that serves none does not belong.
 
-4. **Business Changes**: for each Benefit, what will the organisation do differently to realise it, in its processes, its people or its technology? Ask for specifics, and suggest changes. One change may serve several Benefits.
+4. **Business Changes**: for each Benefit, what will the organisation do differently to realise it, in its processes, its people or its technology, and who makes each change happen? Ask for specifics, and suggest changes. One change may serve several Benefits.
 
-5. **Enablers**: for each Business Change, what will the project deliver to make it possible? A change rarely rests on a single Enabler, so ask what else it needs. Break an Enabler down into the Enablers it needs only where the project itself works on them.
+5. **Enablers**: for each Business Change, what must be in place first: what the project delivers, such as a system, and the one-off changes, such as training, new roles or new rules. A change rarely rests on a single Enabler, so ask what else it needs. Break an Enabler down into the Enablers it needs only where the project itself works on them.
 
    If the user starts from the bottom, with a system, a product or a reorganisation they already want, take it as an Enabler and ask upwards: which change would it make possible, and which Benefit would that bring? Say so plainly when an Enabler leads to no Benefit.
 
@@ -35,6 +38,7 @@ Ask a few questions per message, one level at a time. Before moving down a level
 8. **Ask about the gaps**: show the diagram and ask about each gap you see: an Enabler that leads to no Investment Objective, a Benefit with no Business Change behind it, a Business Change with no Enabler. The user decides whether to fill it or leave it open.
 
 9. **Present the result**: **Start your response with the diagram**: show the SVG if you can display images, and always give its path. It carries its VGL, so it opens again, editable, at https://vithanco.com/editor/. Then summarise:
-   - Each Investment Objective and the Benefits that serve it, with who signed up for them
+   - Each Investment Objective, the drivers it addresses and the Benefits that serve it, with each Benefit's owner and how it will show
+   - Who makes each Business Change happen
    - The Business Changes the organisation must make: the project delivers only the Enablers, and the Benefits come only once the organisation changes how it works
    - What is still open
