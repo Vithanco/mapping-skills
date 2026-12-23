@@ -1,7 +1,7 @@
 # The plugin releases on its own, like the engine it carries:
 #   just update-engine                       after a pin in package.json moved: copy the engine and guides in
 #   just release [patch|minor|major|X.Y.Z]   the version on main, pushed for CI to check
-#   just publish                             once CI has passed: the tag agents install from
+#   just publish                             once CI has passed: the tag agents install from, and its GitHub release
 
 default:
     @just --list
@@ -19,12 +19,14 @@ update-engine:
 release bump='patch': _on-origin-main
     #!/usr/bin/env bash
     set -euo pipefail
+    ./dev/changelog.sh notes Unreleased >/dev/null
     V=$(node dev/bump.mjs "{{bump}}")
-    git commit -q -m "chore: release $V" plugin.json .claude-plugin/plugin.json gemini-extension.json
+    ./dev/changelog.sh release "$V"
+    git commit -q -m "chore: release $V" CHANGELOG.md plugin.json .claude-plugin/plugin.json gemini-extension.json
     git push -q origin main
     echo "✓ main carries $V. Next, once CI has passed on it:  just publish"
 
-# Tag the release on main. A re-run does nothing once the tag is on origin.
+# Tag the release on main and make its GitHub release. Each step is skipped once done, so a failed run is simply run again.
 publish: _on-origin-main test
     ./dev/publish.sh
 

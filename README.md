@@ -64,11 +64,12 @@ plugin from git. It comes from [`@vithanco/vgraph`](https://www.npmjs.com/packag
 and the VGL guides from `@vithanco/vgraph-mcp`, at the versions `package.json` pins.
 After changing a pin, `just update-engine` copies both in.
 
-The plugin has its own version:
+The plugin has its own version. A change its users would notice gets a line under
+`## Unreleased` in [CHANGELOG.md](CHANGELOG.md); `just release` refuses without one.
 
 ```bash
 just release minor   # or patch, major, X.Y.Z: every agent's manifest, pushed to main for CI
-just publish         # once CI has passed: the tag agents install from
+just publish         # once CI has passed: the tag agents install from, and its GitHub release
 ```
 
 ## Licence
