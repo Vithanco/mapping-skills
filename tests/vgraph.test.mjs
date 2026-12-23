@@ -88,6 +88,12 @@ test('describe prints a notation\'s rules', () => {
     assert.match(r.stdout, /^# IBIS/);
 });
 
+test('describe shows the notation\'s example in VGL', () => {
+    const r = vgraph('describe', 'BBS');
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /## Example\n\n```vgl\nvgraph \w+: BBS "/);
+});
+
 test('describe an unknown notation fails', () => {
     const r = vgraph('describe', 'NoSuchNotation');
     assert.equal(r.status, 1);

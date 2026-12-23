@@ -44,6 +44,7 @@ agent reading that folder shares. Keep `vgraph` beside the others; they use it.
 | `ibis`, `change-ibis`, `ibis-review` | Create, change and review IBIS maps |
 | `concept-map`, `add-to-concept-map`, `concept-map-review` | The same for Concept Maps |
 | `timeline`, `add-to-timeline`, `timeline-review` | The same for Timelines |
+| `bbs` | Draws the Benefit Breakdown Structure at the heart of a business case |
 
 ## Contributing
 
