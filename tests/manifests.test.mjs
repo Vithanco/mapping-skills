@@ -65,3 +65,12 @@ test('the engine ships with VGraph\'s NOTICE', () => {
     assert.match(notice, /Graphviz/);
     assert.match(notice, /browser_wasi_shim/);
 });
+
+test('the plugin has an icon the Claude directory accepts: a square PNG, 512 to 2048 px, under 2 MB', () => {
+    const png = readFileSync(path.join(ROOT, '.claude-plugin/icon.png'));
+    assert.equal(png.toString('latin1', 1, 4), 'PNG');
+    const [width, height] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+    assert.equal(width, height);
+    assert.ok(width >= 512 && width <= 2048, `${width} px`);
+    assert.ok(png.length < 2_000_000, `${png.length} bytes`);
+});
