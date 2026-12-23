@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vithanco",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Draw and review IBIS maps, Concept Maps, Timelines and other Vithanco diagrams, locally: the engine runs in Node, without a server.",
   "author": {
     "name": "Vithanco",
