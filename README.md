@@ -45,6 +45,7 @@ agent reading that folder shares. Keep `vgraph` beside the others; they use it.
 | `concept-map`, `add-to-concept-map`, `concept-map-review` | The same for Concept Maps |
 | `timeline`, `add-to-timeline`, `timeline-review` | The same for Timelines |
 | `bbs` | Draws the Benefit Breakdown Structure at the heart of a business case |
+| `clr-review` | Challenges the logic of a Current Reality Tree, one reservation at a time |
 
 ## Contributing
 
