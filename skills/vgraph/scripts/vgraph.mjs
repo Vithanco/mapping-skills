@@ -9,6 +9,7 @@ import { WASI, File, OpenFile, ConsoleStdout, PreopenDirectory } from './engine/
 const USAGE = `usage:
   node vgraph.mjs render <file.vgl> [--out <file.svg>] [--view <name>]
   node vgraph.mjs check <file.vgl> [--view <name>]
+  node vgraph.mjs review <file.vgl>
   node vgraph.mjs describe <Notation>
   node vgraph.mjs version`;
 
@@ -52,6 +53,15 @@ if (command === 'version') {
     console.log((await loadEngine()).engineVersion());
 } else if (command === 'describe' && target) {
     const markdown = (await loadEngine()).describeNotation(target);
+    if (markdown.startsWith('Error')) {
+        console.error(markdown);
+        process.exit(1);
+    }
+    console.log(markdown);
+} else if (command === 'review' && target) {
+    const engine = await loadEngine();
+    const markdown = engine.reviewReport?.(await readFile(target, 'utf8'))
+        ?? `Error: engine ${engine.engineVersion()} cannot store or report reservations.`;
     if (markdown.startsWith('Error')) {
         console.error(markdown);
         process.exit(1);

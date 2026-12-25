@@ -46,6 +46,15 @@ test('the SVG carries its VGL, so it opens again in the editor', () => {
     assert.match(readFileSync(out.svg, 'utf8'), /<metadata>[\s\S]*How will people find it\?/);
 });
 
+// Engine 1.4.1 has no reviews; drop the condition once the pinned engine does.
+test('review prints the reservations stored in a tree', { skip: vgraph('version').stdout.trim() === '1.4.1' }, () => {
+    const { file } = scratch('vgraph t: CRT "T" { node a: Changeable "A" [clarity: (open "Which A?")]; }', 'tree.vgl');
+    const r = vgraph('review', file);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /open: Which A\?/);
+    assert.equal(vgraph('review', scratch(unanswered).file).status, 1);
+});
+
 test('render --out writes where it is told', () => {
     const { dir, file } = scratch(unanswered);
     const target = path.join(dir, 'elsewhere.svg');
