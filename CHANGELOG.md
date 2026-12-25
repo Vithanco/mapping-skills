@@ -5,6 +5,10 @@ What changes for people who use the plugin. Versions up to 1.1.0 are
 
 ## Unreleased
 
+- `clr-review` reports every problem it finds instead of the seven strongest, and lists separately the questions that only you can answer.
+- `clr-review` goes through the tree twice, and leaves a tree that reproduces a source, such as a book, unchanged.
+- `clr-review` keeps its reservations in the tree itself, each with your decision, and the next review starts from there. The `vgraph` skill has a new `review` command that prints them as a report.
+
 ## 1.2.0
 
 - New `bbs` skill: interviews you about a business case, from its investment objectives down to what the project delivers, and draws the Benefit Breakdown Structure behind it.

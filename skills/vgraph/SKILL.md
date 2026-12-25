@@ -10,6 +10,7 @@ Run the script from this skill's directory:
 ```bash
 node scripts/vgraph.mjs render diagram.vgl     # writes diagram.vithanco.svg, prints the findings
 node scripts/vgraph.mjs check diagram.vgl      # prints the findings, writes nothing
+node scripts/vgraph.mjs review tree.vgl        # a CRT, FRT or TRT: its reservations and what needs another look
 node scripts/vgraph.mjs describe IBIS          # the notation's types, links and checks
 ```
 
